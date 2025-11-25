@@ -1,0 +1,63 @@
+<div class="register-container">
+  <div class="register-header">
+    <h2 class="register-title">🎯 Create Account</h2>
+    <div class="register-subtitle muted">Join our community</div>
+  </div>
+  
+  <form (ngSubmit)="signUp()" #signupForm="ngForm" class="register-form">
+    <div class="form-group">
+      <label for="username" class="form-label">
+        <span class="label-icon">👤</span>
+        Username
+      </label>
+      <input
+        type="text"
+        id="username"
+        [(ngModel)]="username"
+        name="username"
+        required
+        class="form-input"
+        placeholder="Enter your username"
+      />
+    </div>
+
+    <div class="form-group">
+      <label for="password" class="form-label">
+        <span class="label-icon">🔒</span>
+        Password
+      </label>
+      <input
+        type="password"
+        id="password"
+        [(ngModel)]="password"
+        name="password"
+        required
+        class="form-input"
+        placeholder="Choose a secure password for your safety"
+      />
+    </div>
+
+    <div class="pw-row" *ngIf="password">
+      <div class="strength-label muted">Strength</div>
+      <div class="strength" [ngClass]="'strength-' + passwordStrength()">
+        <div class="bar" [ngClass]="passwordStrength()"></div>
+      </div>
+      <div class="strength-text muted">{{ getStrengthLabel() }}</div>
+    </div>
+
+    <button class="primary-btn" type="submit" [disabled]="!username.trim() || !password">
+      <span class="btn-text">Sign Up</span>
+      <span class="btn-icon">✨</span>
+    </button>
+  </form>
+
+  <div *ngIf="errorMessage" class="message error-message">
+    <span class="message-icon">⚠️</span>
+    {{ errorMessage }}
+  </div>
+
+  <div *ngIf="successMessage" class="message success-message">
+    <span class="message-icon">✅</span>
+    {{ successMessage }}
+  </div>
+</div>

@@ -1,0 +1,63 @@
+<div class="app-shell">
+	<div class="main-layout">
+		<div class="left-content">
+			<div class="header-section">
+				<div class="header-content">
+					<h1 class="h1">✨Account Creation System✨</h1>
+					<div class="muted subtitle">A prototype of a user management and registration application</div>
+				</div>
+				<div class="total-badge">
+					<span class="muted">Total registered:</span>
+					<strong class="total-count">{{ (userService.getUsersSnapshot().length) }}</strong>
+				</div>
+			</div>
+
+			<div class="gif-container">
+				<img src="/assets/waving.gif" alt="Waving animation" class="waving-gif" />
+			</div>
+
+			<div class="tips-section">
+				<div class="tips-content">
+					<h2 class="tips-title">💡 Password Tips</h2>
+					<div class="muted tips-subtitle">Create a strong and secure password</div>
+				</div>
+				<ul class="tips-list">
+					<li class="tip-item">
+						<span class="tip-icon">🔤</span>
+						<span class="tip-text">Use at least one capital letter</span>
+					</li>
+					<li class="tip-item">
+						<span class="tip-icon">🔢</span>
+						<span class="tip-text">Include numbers for extra security</span>
+					</li>
+					<li class="tip-item">
+						<span class="tip-icon">✨</span>
+						<span class="tip-text">Add special characters (!&#64;#$%...)</span>
+					</li>
+					<li class="tip-item">
+						<span class="tip-icon">📏</span>
+						<span class="tip-text">Make it at least 8 characters long</span>
+					</li>
+					<li class="tip-item">
+						<span class="tip-icon">🌟</span>
+						<span class="tip-text">15+ characters = Perfect security!</span>
+					</li>
+				</ul>
+			</div>
+		</div>
+
+		<div class="right-content">
+			<section class="vertical-layout">
+				<div class="card register-card">
+					<app-register></app-register>
+				</div>
+
+				<div class="card users-card">
+					<app-user-list></app-user-list>
+				</div>
+			</section>
+		</div>
+	</div>
+</div>
+
+

@@ -1,0 +1,77 @@
+:root{
+	--bg: #1a0d2e;
+	--card: #2d1b4e;
+	--card-hover: #3a2562;
+	--accent: #9d4edd;
+	--accent-hover: #b77ff0;
+	--accent-light: #c77dff;
+	--danger: #ff6b9d;
+	--danger-hover: #ff8fb3;
+	--muted: #a78bfa;
+	--success: #4ade80;
+	--radius: 16px;
+	--shadow: 0 8px 32px rgba(157, 78, 221, 0.2);
+	--shadow-lg: 0 12px 48px rgba(157, 78, 221, 0.3);
+}
+
+html, body {
+	height: 100%;
+	margin: 0;
+	background: linear-gradient(135deg, #1a0d2e 0%, #2d1b4e 50%, #1a0d2e 100%);
+	background-attachment: fixed;
+	-webkit-font-smoothing:antialiased;
+	-moz-osx-font-smoothing:grayscale;
+	font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+	color: #f3e8ff;
+	min-height: 100vh;
+}
+
+.app-shell {
+	max-width: 1600px;
+	margin: 0 auto;
+	padding: 40px 24px;
+	width: 100%;
+	min-height: 100vh;
+	display: flex;
+	align-items: center;
+}
+
+.card {
+	background: var(--card);
+	border-radius: var(--radius);
+	box-shadow: var(--shadow);
+	padding: 28px;
+	border: 1px solid rgba(157, 78, 221, 0.2);
+	transition: all 0.3s ease;
+	backdrop-filter: blur(10px);
+}
+
+.card:hover {
+	box-shadow: var(--shadow-lg);
+	border-color: rgba(157, 78, 221, 0.4);
+	transform: translateY(-2px);
+}
+
+.h1 {
+	margin: 0 0 12px 0;
+	font-size: 32px;
+	font-weight: 700;
+	background: linear-gradient(135deg, #c77dff 0%, #9d4edd 100%);
+	-webkit-background-clip: text;
+	-webkit-text-fill-color: transparent;
+	background-clip: text;
+	letter-spacing: -0.5px;
+}
+
+.muted { 
+	color: var(--muted); 
+	opacity: 0.8;
+}
+
+.empty-state { 
+	text-align: center; 
+	color: var(--muted);
+	padding: 40px 20px;
+	font-size: 16px;
+}
+

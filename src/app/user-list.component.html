@@ -1,0 +1,47 @@
+<div class="user-list-container">
+  <div class="user-list-header">
+    <div class="header-content">
+      <h2 class="user-list-title">👥 Registered Users</h2>
+      <div class="muted user-count-subtitle">Manage your community</div>
+    </div>
+    <div class="total-users-badge">
+      <span class="badge-number">{{ users.length }}</span>
+      <span class="badge-label muted">total</span>
+    </div>
+  </div>
+
+  <ul class="users-list">
+    <li *ngIf="users.length === 0" class="empty-state">
+      <div class="empty-icon">🌟</div>
+      <div class="empty-text">No registered users yet.</div>
+      <div class="empty-hint muted">Start by creating your first user!</div>
+    </li>
+
+    <li *ngFor="let user of users" class="user-entry">
+      <div class="user-row" (click)="confirmDelete(user.username)">
+        <div class="user-info">
+          <div class="user-avatar">
+            <span class="avatar-text">{{ user.username.charAt(0).toUpperCase() }}</span>
+          </div>
+          <div class="user-details">
+            <div class="username" [ngClass]="{ weak: user.password.length < 5 }">
+              {{ user.username }}
+            </div>
+            <div class="muted small">
+              Password length: <strong class="pw-length">{{ user.password.length }}</strong> characters
+            </div>
+          </div>
+        </div>
+
+        <div class="user-actions">
+          <div class="pw-badge" [ngClass]="{ weak: user.password.length < 5 }">
+            {{ user.password.length }}
+          </div>
+          <button class="delete-btn" title="Click to delete" (click)="confirmDelete(user.username); $event.stopPropagation()">
+            <span class="delete-icon">🗑️</span>
+          </button>
+        </div>
+      </div>
+    </li>
+  </ul>
+</div>
